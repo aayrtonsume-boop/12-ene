@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños, Digna! 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animaciones de fondo */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            transform: rotate(-45deg);
+            animation: float 6s infinite linear;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            background: #ff69b4;
+            border-radius: 50%;
+            transform: rotate(-45deg);
+        }
+
+        .heart:after {
+            transform: rotate(45deg);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(-45deg) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(-45deg * 10) scale(1);
+                opacity: 0;
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px #ffd700; }
+            50% { text-shadow: 0 0 30px #ffd700, 0 0 40px #ffd700; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            background: linear-gradient(45deg, #ff69b4, #ffd700, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: glow 2s infinite;
+        }
+
+        .subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: #ff1493;
+            font-weight: 600;
+        }
+
+        /* Contenido principal */
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .greeting {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .special-phrase {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            padding: 20px;
+            border-radius: 20px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 25px 0;
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite;
+        }
+
+        .special-phrase:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Sección interactiva */
+        .interactive-section {
+            background: linear-gradient(135deg, #e6e6fa, #f8f8ff);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #8a2be2;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 105, 180, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .phrase-display {
+            min-height: 80px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 3px dashed #ff69b4;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #ff1493;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        /* Música */
+        .music-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .music-btn {
+            font-size: 1.3rem;
+            padding: 18px 35px;
+        }
+
+        .music-status {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            color: #ff1493;
+            font-weight: 600;
+        }
+
+        /* Cierre */
+        .closing {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #8b4513;
+            animation: heartbeat 3s infinite 2s;
+            margin-top: 30px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .interactive-section {
+                padding: 20px;
+            }
+        }
+
+        /* Ocultar frase random inicialmente */
+        .phrase-display.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Corazones flotantes -->
+    <div class="heart" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="heart" style="left: 20%; animation-delay: 1s;"></div>
+    <div class="heart" style="left: 30%; animation-delay: 2s; width: 15px; height: 15px;"></div>
+    <div class="heart" style="left: 80%; animation-delay: 0.5s;"></div>
+    <div class="heart" style="left: 90%; animation-delay: 1.5s;"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="title">¡Feliz Cumpleaños, Digna! 💖</h1>
+            <p class="subtitle">Hoy 12 de diciembre es TU día especial ✨</p>
+        </div>
+
+        <div class="content">
+            <div class="greeting">
+                Mi querida Digna, hoy quiero dedicarte estas palabras llenas de cariño, admiración y todo el amor que siento por ti. Eres esa persona única que ilumina cada día con tu sonrisa, tu carácter fuerte pero dulce, y ese humor que solo nosotros entendemos. Hoy celebramos tu cumpleaños y quiero que sepas lo <strong>especial que eres para mí</strong>.
+            </div>
+
+            <div class="special-phrase" onclick="showWarning()">
+                Santa Cachucha, ya dijo la frase jajaja 🎉
+            </div>
+
+            <div class="special-phrase">
+                <span id="duda-text">Siempre dudé</span> 
+                <button class="btn" style="padding: 8px 16px; font-size: 0.9rem; margin-left: 15px;" onclick="changeDuda()">¡Hazme cambiar de opinión! 💕</button>
+            </div>
+
+            <div style="background: rgba(255, 182, 193, 0.3); padding: 20px; border-radius: 15px; margin: 20px 0; font-style: italic;">
+                Te enojas hasta que te doy comida y luego te calmas jajajaja 🍔😂<br>
+                Siempre tan brava… pero solo con hambre 😘
+            </div>
+        </div>
+
+        <div class="interactive-section">
+            <h2 class="section-title">Recuerdos y frases nuestras 💭</h2>
+            <p>Advertencia: si no sonríes, hay amenaza incluida 👊😜</p>
+            
+            <div>
+                <button class="btn" onclick="showRandomPhrase()">Frase Random Nuestra 🎲</button>
+                <button class="btn music-btn" id="musicBtn" onclick="toggleMusic()">▶️ Música de Cumpleaños</button>
+            </div>
+            
+            <div class="phrase-display hidden" id="phraseDisplay"></div>
+            <div class="music-status" id="musicStatus">Música pausada</div>
+        </div>
+
+        <div class="content">
+            <p style="text-align: center; font-size: 1.2rem; color: #ff1493; margin-bottom: 20px;">
+                Momentos random que solo nosotros entendemos ❤️<br>
+                Así eres tú, auténtica, única y adorable ✨
+            </p>
+        </div>
+
+        <div class="closing">
+            <div style="font-size: 1.5rem; margin-bottom: 15px;">
+                Entre risas, frases locas y mucho cariño...
+            </div>
+            Con cariño, alguien que siempre dudó…<br>
+            <strong>pero que hoy puede decir con certeza: <span style="color: #ff1493; font-size: 1.6rem;">Jamás dudé de ti ❤️</span></strong>
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="birthdaySong" loop>
+        <source src="data:audio/mpeg;base64,/+MYxAAAAANIAAAAAExBTUUzLjk4LjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" type="audio/mpeg">
+        <!-- Nota: En un entorno real, usarías una URL válida de "Feliz Cumpleaños" de PXNDX -->
+        Tu navegador no soporta audio HTML5.
+    </audio>
+
+    <script>
+        // Lista de frases especiales
+        const frases = [
+            "Rápido o te pego jajajaja 💥😂",
+            "Santa Cachucha, ya dijo la frase jajaja 🎉",
+            "Te enojas hasta que te doy comida y luego te calmas jajajaja 🍔",
+            "Siempre tan brava… pero solo con hambre 😤🍟",
+            "Momentos random que solo nosotros entendemos ❤️",
+            "Así eres tú, auténtica, única y adorable ✨",
+            "Entre risas, frases locas y mucho cariño 💕",
+            "¡Eres la mejor sorpresa de mi vida! 🎁"
+        ];
+
+        // Elementos del DOM
+        const dudaText = document.getElementById('duda-text');
+        const phraseDisplay = document.getElementById('phraseDisplay');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicStatus = document.getElementById('musicStatus');
+        const audio = document.getElementById('birthdaySong');
+
+        // Cambiar texto "Siempre dudé" -> "Jamás dudé"
+        function changeDuda() {
+            dudaText.innerHTML = 'Jamás dudé';
+            dudaText.style.animation = 'glow 1s infinite, heartbeat 1s infinite';
+            dudaText.parentElement.style.background = 'linear-gradient(45deg, #ff1493, #ff69b4)';
+            
+            // Efecto de partículas
+            createParticles(dudaText.parentElement);
+        }
+
+        // Mostrar frase aleatoria
+        function showRandomPhrase() {
+            const randomFrase = frases[Math.floor(Math.random() * frases.length)];
+            phraseDisplay.textContent = randomFrase;
+            phraseDisplay.classList.remove('hidden');
+            phraseDisplay.style.animation = 'bounce 0.6s, glow 1s infinite';
+            
+            setTimeout(() => {
+                phraseDisplay.classList.add('hidden');
+            }, 4000);
+        }
+
+        // Advertencia divertida
+        function showWarning() {
+            alert('¡Jajaja! Rápido o te pego jajajaja 😜💕');
+        }
+
+        // Toggle música
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play().catch(e => {
+                    alert('Para escuchar la música completa, reproduce desde un servidor con archivo de audio.');
+                });
+                musicBtn.innerHTML = '⏸️ Pausar Música';
+                musicStatus.textContent = 'Música encendida 🎶';
+                musicBtn.style.background = 'linear-gradient(45deg, #32cd32, #228b22)';
+            } else {
+                audio.pause();
+                musicBtn.innerHTML = '▶️ Música de Cumpleaños';
+                musicStatus.textContent = 'Música pausada';
+                musicBtn.style.background = 'linear-gradient(45deg, #ff69b4, #ff1493)';
+            }
+        }
+
+        // Crear partículas
+        function createParticles(container) {
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: absolute;
+                    width: 8px; height: 8px;
+                    background: #ffd700;
+                    border-radius: 50%;
+                    pointer-events: none;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    animation: float 2s linear forwards;
+                    z-index: 1000;
+                `;
+                container.appendChild(particle);
+                setTimeout(() => particle.remove(), 2000);
+            }
+        }
+
+        // Generar corazones continuamente
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.animationDelay = '0s';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 300);
+
+        // Inicialización
+        window.addEventListener('load', () => {
+            phraseDisplay.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
